@@ -1,6 +1,7 @@
 import argostranslate.package
+import os
 
-model_path = "/Users/imptc03/Desktop/ProjetStageIMPERIATEC-Adrien/SERVDjango_IA_FINAL-Deepseek/translate-en_fr-1_9.argosmodel"
+model_path = os.path.join(os.path.dirname(__file__), "translate-en_fr-1_9.argosmodel")
 
 argostranslate.package.install_from_path(model_path)
 

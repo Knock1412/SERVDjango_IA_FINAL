@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-2u0(bdjovn6_zt*njbspjg(*#r!73qbyrlckzc%4#evn_m%5g0
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '192.168.10.108','192.168.10.121']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '192.168.1.37, 172.31.151.50:8000']
 
 
 # Application definition
@@ -124,7 +124,7 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Celery Configuration
-CELERY_BROKER_URL = 'redis://localhost:6379/0'
+CELERY_BROKER_URL = 'redis://redis:6379/0'
 CELERY_RESULT_BACKEND = 'django-db'
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
@@ -160,3 +160,6 @@ LOGGING = {
         },
     },
 }
+
+# Configuration de l'API Ollama
+OLLAMA_API_URL = "http://ollama:11434"

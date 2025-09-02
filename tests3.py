@@ -5,7 +5,7 @@ import uuid
 
 pdf_url = "https://edutice.hal.science/edutice-00000862v1/document"
 entreprise = "Entreprise_S3_Test"
-API_URL = "http://192.168.10.121:8000"
+API_URL = "http://localhost:8000"
 
 print("📥 Envoi du PDF S3 pour résumé...\n")
 
@@ -47,8 +47,30 @@ if response.status_code == 200:
                 i += 1
                 time.sleep(1.5)
 
-    print("\n📡 Tu peux maintenant utiliser le front mobile pour interroger le PDF traité.")
-    print(f"🧠 Dernier job_id = {job_id}")
-else:
-    print(f"❌ Erreur HTTP {response.status_code} :")
-    print(response.text)
+    print("\n🗨️ Tu peux maintenant poser des questions à l'IA sur le document. Tape 'exit' pour quitter.\n")
+
+while True:
+    question = input("❓ Ta question : ").strip()
+    if question.lower() in ["exit", "quit"]:
+        print("👋 Fin du test.")
+        break
+    if not question:
+        continue
+
+    ask_response = requests.post(
+        f"{API_URL}/ask_from_url/",
+        json={
+            "question": question,
+            "job_id": job_id,
+            "entreprise": entreprise,
+        }
+    )
+
+    if ask_response.status_code == 200:
+        answer = ask_response.json().get("answer", "(Pas de réponse)")
+        print("\n🤖 Réponse IA :\n")
+        print(answer)
+    else:
+        print(f"\n❌ Erreur lors de l'appel à /ask/ : HTTP {ask_response.status_code}")
+        print(ask_response.text)
+

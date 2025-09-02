@@ -94,3 +94,15 @@ for job in jobs:
     print(f"📄 [{job.label}] Résumé final (mode={job.mode}):")
     print(job.summary[:1000] + ("..." if job.summary and len(job.summary) > 1000 else ""))
     print("-" * 80)
+#À l’école élémentaire
+
+#Quelles sont les principales compétences que l’enfant doit acquérir en informatique ?
+
+#Quels outils ou logiciels pédagogiques sont cités comme supports d’apprentissage ?
+
+#Au collège
+
+#Quel est l’objectif principal de l’enseignement de l’informatique au collège ?
+
+#Quelles compétences un élève doit-il avoir acquis en fin de collège ?
+

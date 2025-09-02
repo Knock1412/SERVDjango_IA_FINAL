@@ -138,6 +138,7 @@ def get_summarize_status(request, task_id):
 
 @api_view(["POST"])
 def ask_from_url(request):
+    logger.info(f"ask_from_url called with data: {request.data}")
     question = request.data.get("question")
     job_id = request.data.get("job_id")
     entreprise = request.data.get("entreprise")

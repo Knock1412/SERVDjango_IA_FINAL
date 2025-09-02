@@ -3,6 +3,7 @@ import queue
 import requests
 from typing import List, Optional
 import logging
+from django.conf import settings
 import time
 
 logger = logging.getLogger(__name__)
@@ -39,7 +40,7 @@ def generate_ollama(
     for model in models:
         try:
             response = requests.post(
-                "http://localhost:11434/api/generate",
+                f"{settings.OLLAMA_API_URL}/api/generate",
                 json={
                     "model": model,
                     "prompt": prompt,
